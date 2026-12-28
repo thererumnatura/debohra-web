@@ -1,0 +1,35 @@
+{
+ "id": "/",
+ "name": "DEBOHRA. A star is BOH",
+ "short_name": "Debohra",
+ "description": "«Voglio diventare una stella. Succederà? Boh!» Un gioco in prima persona nella tv degli anni Novanta. Gratis, nel browser: sette capitoli, quattro finali.",
+ "lang": "it",
+ "dir": "ltr",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#1a0a66",
+ "theme_color": "#1a0a66",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "icona-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icona-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icona-maschera-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
