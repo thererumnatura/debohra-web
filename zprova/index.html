@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Prova dei conti</title></head><body style="background:#1a0a66;color:#fff;font:20px system-ui;padding:20px">Carico la prova...
+<script>
+/* pagina temporanea: gioca da sola partite intere del gioco vero, per controllare i conti. Il salvataggio di chi la apre non si tocca */
+(()=>{const m={},L={getItem:k=>Object.hasOwn(m,k)?m[k]:null,setItem(k,v){m[k]=String(v)},removeItem(k){delete m[k]},clear(){for(const k in m)delete m[k]},key:i=>Object.keys(m)[i]??null,get length(){return Object.keys(m).length}};Object.defineProperty(window,'localStorage',{configurable:true,value:L});try{Object.defineProperty(navigator,'webdriver',{configurable:true,get:()=>false})}catch(e){}})();
+const gioco=()=>{const Z=window.__prova,S=s=>document.querySelector(s),W=ms=>new Promise(r=>setTimeout(r,ms)),V=e=>!!e&&e.checkVisibility(),t0=performance.now();
+ const dico=x=>{const L=JSON.parse(sessionStorage.conti||'[]');L[Z.p]=x;sessionStorage.conti=JSON.stringify(L);let d=S('#esito')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'esito'}));d.style.cssText='position:fixed;inset:auto 0 0 0;z-index:2147483647;background:#000;color:#fff;font:600 14px/1.35 system-ui;padding:8px 10px;white-space:pre-wrap';d.textContent=L.map((x,i)=>x?i+': '+x:'').filter(Boolean).join('\n')};
+ const err=[];addEventListener('error',e=>err.push(e.message));
+ (async()=>{const R=Z.r;let K=0,G=0;
+  while(!S('.accendi:not([disabled])'))await W(200);await W(600);S('.accendi').click();
+  while(!V(S('.vai'))||S('.copre').matches('.buia,.spenta,.apre'))await W(200);await W(2600);
+  if(Z.banner==='si')S('[data-ck=si]')?.click();if(Z.banner==='no')S('[data-ck=no]')?.click();if(Z.banner==='x')S('.nono')?.click();await W(900);
+  if(Z.com==='tastiera')dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));else S('.copre').dispatchEvent(new PointerEvent('pointerdown',{pointerType:Z.com==='mouse'?'mouse':'touch',bubbles:true}));
+  S('.vai').click();let fermo=0,ult='';
+  for(;;){await W(260);const c=window.__cam;dico('capitolo '+c.cap+', '+Math.round((performance.now()-t0)/1e3)+' s'+(err.length?' ERRORI '+err.join('|'):''));
+   if(S('.festa7')){await W(900);S('[data-f=avanti]')?.click();await W(500);continue}
+   if(S('.fine7'))break;
+   if(S('.capitolo')){await W(300);S('.capitolo')?.click();await W(560);continue}
+   const sa=S('.salta');if(c.cap>=6&&V(sa)&&!sa.disabled&&S('.karao')?.textContent){await W(1500);sa.click();await W(700);continue}
+   if(c.danza){if(S('.tasti3'))S('.tasti3 .ora')?.click();else S('.sumani:not([disabled])')?.click();await W(120);continue}
+   if(c.orecchio){const o=c.orecchio;await W(350);[...document.querySelectorAll('.punto')][o.giusto]?.click();await W(650);continue}
+   if(S('.rispo')){await W(900);let k;if(c.cap===4){const su=c.stato.rel.pamela>0;k=Z.via?(su?'giu':'su'):(su?'su':'giu')}else k=R[K++];if(k==='z')await W(10800);else S('.rispo [data-r='+k+']')?.click();await W(500);continue}
+   if(c.libera){const k=c.prossimo();if(k){await W(500);c.guarda(c.OGG.find(o=>o.id===k))}await W(300);continue}
+   if(S('.porto')){S('.porto').click();await W(1250);continue}
+   if(S('.tappo')){await W(300);S('.tappo')?.click();await W(350);continue}
+   if(S('[data-id=nastro]')&&S('.guida')){S('[data-id=nastro]').click();await W(400);continue}
+   if(S('.stop:not([hidden])')){S('.stop').click();await W(3000);continue}
+   if(S('.play:not(.giu):not(.stop)')){S('.play').click();await W(2800);continue}
+   if(S('.ics.nuovo')&&S('.guida')){S('.ics').click();await W(400);continue}
+   if(S('.avanti')||S('.fermo')){const f=c.film;if(f?.coda){f.coda();await W(560)}if(S('.fermo'))await W(1200);if(c.film)c.film.ult=0;(S('.avanti')||S('.qb'))?.click();await W(200);continue}}
+  dico('FINITA, esibizione '+window.__cam.stato.esibizione+', '+Math.round((performance.now()-t0)/1e3)+' s, errori '+(err.join('|')||'nessuno'));await W(5000);
+  if(Z.poi)location.href=Z.poi})()};
+(async()=>{const q=new URLSearchParams(location.search),p=+q.get('p')||0;if(!p){document.body.textContent='Prova dei conti';return}
+ /* capelli, luce, auricolare, vestito; via: ribalta la Pamela nel capitolo 4 */
+ const P={1:{r:['su','su','su','su'],via:0,banner:'',com:'tocco'},2:{r:['su','giu','su','su'],via:1,banner:'no',com:'mouse'},3:{r:['giu','z','giu','giu'],via:1,banner:'',com:'tastiera'},4:{r:['giu','giu','giu','giu'],via:0,banner:'x',com:'tocco'},5:{r:['su','su','su','su'],via:0,banner:'si',com:'tocco'}}[p];
+ const Z={p,...P,poi:q.has('tutte')&&p<4?location.origin+location.pathname+'?utm_source=prova&tutte&p='+(p+1):''};
+ const h=await(await fetch('../',{cache:'no-cache'})).text();const t=h.replace('<head>','<head><base href="../"><meta name="robots" content="noindex"><script>window.__prova='+JSON.stringify(Z)+';('+gioco.toString()+')()<\/script>');document.open();document.write(t);document.close()})();
+</script></body></html>
